@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уроки гитары у Олега</title>
+    <!-- Подключаем официальный скрипт Telegram Web App -->
+    <script src="https://telegram.org"></script>
+    <style>
+        /* Стильный темный рок-дизайн */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+            padding: 30px 20px;
+            border-bottom: 3px solid #ff6b00; /* Неоново-оранжевый акцент */
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            color: #ff6b00;
+            font-weight: bold;
+        }
+        .container {
+            padding: 20px;
+        }
+        .card {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-align: left;
+            border-left: 5px solid #ff6b00;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #fff;
+        }
+        .price-badge {
+            background-color: #ff6b00;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .btn {
+            background: linear-gradient(90deg, #ff6b00 0%, #ff8800 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.4);
+            transition: transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #666;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🎸 ОНЛАЙН-УРОКИ ГИТАРЫ</h1>
+        <p>Преподаватель Олег • Лауреат конкурсов</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="card">
+            <h3>👋 Обо мне</h3>
+            <p>Мне 14 лет, я лауреат конкурса гитаристов Костромской области. Разбираю твои любимые треки без нудной заумной теории! Занятия проходят весело и на одной волне по видеосвязи в VK.</p>
+            <p>🎒 <strong>Ограничение по возрасту:</strong> от 12 до 16 лет включительно.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Супер-Акция</h3>
+            <div class="price-badge">🔥 Первый пробный урок: 200₽</div>
+            <p>На первом занятии мы познакомимся, настроим твою гитару и разберем твой первый простой перебор или легкую песню!</p>
+        </div>
+
+        <div class="card">
+            <h3>⭐ Почему выбирают меня?</h3>
+            <p>• Понятные разборы (никакой скучной сольфеджио)<br>
+               • Общаемся как сверстники, без стеснения<br>
+               • Индивидуальный подбор песен под твой вкус</p>
+        </div>
+
+        <!-- Кнопка действия, которая отправит команду в бот -->
+        <button class="btn" id="orderBtn">Записаться на урок 🚀</button>
+
+    </div>
+
+    <div class="footer">
+        Тех. поддержка: @toughguyGYM
+    </div>
+
+    <script>
+        // Инициализируем Telegram Web App API
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Расширяем окно на максимум
+
+        // Навешиваем событие на кнопку
+        document.getElementById('orderBtn').addEventListener('click', () => {
+            // При нажатии на кнопку сайт автоматически закроется 
+            // и отправит боту текст "📝 Записаться на урок", чтобы запустить анкету!
+            tg.sendData("📝 Записаться на урок");
+            tg.close();
+        });
+    </script>
+</body>
+</html>
